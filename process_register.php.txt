@@ -1,0 +1,28 @@
+
+<?php
+// Check if the form is submitted
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Retrieve form inputs
+    $username = $_POST['username'] ?? '';
+    $password = $_POST['password'] ?? '';
+    $confirm_password = $_POST['confirm_password'] ?? '';
+
+    // Basic validation
+    if (empty($username) || empty($password) || empty($confirm_password)) {
+        header("Location: register.php?message=" . urlencode("All fields are required.") . "&status=error");
+        exit;
+    }
+
+    if ($password !== $confirm_password) {
+        header("Location: register.php?message=" . urlencode("Passwords do not match.") . "&status=error");
+        exit;
+    }
+
+    // Success case (In a real app, save to the database here)
+    header("Location: register.php?message=" . urlencode("Registration successful! Welcome, $username.") . "&status=success");
+    exit;
+} else {
+    header("Location: register.php");
+    exit;
+}
+?>
